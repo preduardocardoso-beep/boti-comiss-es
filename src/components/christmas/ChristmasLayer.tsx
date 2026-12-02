@@ -1,3 +1,5 @@
+import treeScene from '@/assets/christmas-tree-scene.webp';
+import giftsImg from '@/assets/christmas-gifts.webp';
 import { useEffect, useRef, useState } from 'react';
 import { isChristmasSeasonActive } from '@/lib/christmasSeason';
 
@@ -77,24 +79,43 @@ export const ChristmasLayer = () => {
   return (<><Lights /><Snow /></>);
 };
 
-/** Faixa elegante para o Dashboard (some sozinha após 25/12). */
+// Pontos de luz sobre a árvore da imagem (em % da cena)
+const TREE_SPARKLES = [
+  [72,22],[76,30],[80,38],[70,40],[74,50],[84,52],[68,60],[78,62],[88,66],[73,72],[82,76],[66,76],
+];
+
+/** Cena principal: árvore e presentes, com texto à esquerda. */
 export const ChristmasBanner = () => {
   const active = useChristmasActive();
   if (!active) return null;
   return (
-    <div className="xmas-banner relative overflow-hidden rounded-xl px-4 py-3">
-      <div className="relative z-10 flex items-center gap-3">
-        <svg aria-hidden width="34" height="34" viewBox="0 0 40 40">
-          <defs><radialGradient id="orn" cx="35%" cy="30%"><stop offset="0" stopColor="#FFE8B0" /><stop offset=".45" stopColor="#D6B36A" /><stop offset="1" stopColor="#7a5c1e" /></radialGradient></defs>
-          <rect x="17" y="2" width="6" height="5" rx="1" fill="#D6B36A" />
-          <circle cx="20" cy="22" r="15" fill="url(#orn)" />
-          <ellipse cx="14" cy="16" rx="4" ry="2.5" fill="#fff" opacity=".55" />
-        </svg>
-        <div>
-          <p className="text-sm font-semibold xmas-gold-text">Boas Festas!</p>
-          <p className="text-xs xmas-snow-text">Feche o ano com chave de ouro — cada pedido conta.</p>
-        </div>
+    <div className="xmas-hero relative overflow-hidden rounded-2xl aspect-[2/1] sm:aspect-[3/1] max-h-72 w-full">
+      <img src={treeScene} alt="Árvore de Natal decorada com presentes" width={1536} height={768}
+        className="absolute inset-0 h-full w-full object-cover object-right" />
+      <div aria-hidden className="absolute inset-0 xmas-hero-shade" />
+      {TREE_SPARKLES.map(([x, y], i) => (
+        <span key={i} aria-hidden className="xmas-sparkle" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${(i * 0.53) % 3}s` }} />
+      ))}
+      <span aria-hidden className="xmas-star-glow" />
+      <div className="relative z-10 flex h-full flex-col justify-center gap-1 px-4 sm:px-8 max-w-[60%]">
+        <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] xmas-gold-text">Temporada de Natal</span>
+        <p className="text-lg sm:text-3xl font-bold xmas-gold-shine leading-tight">Boas Festas!</p>
+        <p className="text-[11px] sm:text-sm xmas-snow-text">Feche o ano com chave de ouro — cada pedido conta.</p>
+        <div aria-hidden className="mt-2 h-px w-24 sm:w-40 gold-hairline" />
       </div>
+    </div>
+  );
+};
+
+/** Presentes discretos no fim da página. */
+export const ChristmasFooter = () => {
+  const active = useChristmasActive();
+  if (!active) return null;
+  return (
+    <div aria-hidden className="pointer-events-none flex items-end justify-center gap-3 pt-4 pb-2">
+      <div className="h-px flex-1 max-w-32 gold-hairline mb-6" />
+      <img src={giftsImg} alt="" width={360} height={360} loading="lazy" className="xmas-gifts h-20 w-20 sm:h-24 sm:w-24 object-contain" />
+      <div className="h-px flex-1 max-w-32 gold-hairline mb-6" />
     </div>
   );
 };

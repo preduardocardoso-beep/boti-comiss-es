@@ -1,3 +1,4 @@
+import { ChristmasFooter } from '@/components/christmas/ChristmasLayer';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
@@ -293,6 +294,7 @@ const Index = () => {
             />
           </TabsContent>
         </Tabs>
+        <ChristmasFooter />
       </main>
     </div>
   );

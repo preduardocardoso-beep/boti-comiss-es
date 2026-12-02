@@ -280,3 +280,16 @@
   @keyframes xmas-on { from { opacity: 0; } to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .xmas-bulb { animation: none; opacity: .9; } }
 }
+@layer utilities {
+  .xmas-hero { background: #103C2B; border: 1px solid rgba(214,179,106,.45); box-shadow: 0 18px 40px -20px rgba(16,60,43,.8); animation: xmas-in .9s ease-out both; }
+  .xmas-hero-shade { background: linear-gradient(90deg, rgba(10,36,26,.92) 0%, rgba(10,36,26,.6) 40%, rgba(10,36,26,0) 70%); }
+  .xmas-gold-shine { background: linear-gradient(110deg,#D6B36A 0%,#FFE8B0 45%,#D6B36A 60%,#b8913f 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: xmas-shine 6s ease-in-out infinite; }
+  .xmas-sparkle { position: absolute; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #FFE8B0; box-shadow: 0 0 8px 3px rgba(255,232,176,.8); opacity: 0; animation: xmas-twinkle 3s ease-in-out infinite; }
+  .xmas-star-glow { position: absolute; left: 76.5%; top: 6%; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: radial-gradient(circle, rgba(255,232,176,.7), transparent 70%); animation: xmas-glow 4s ease-in-out infinite; }
+  .xmas-gifts { filter: drop-shadow(0 8px 10px rgba(16,60,43,.35)); animation: xmas-in 1s ease-out both, xmas-sway 7s ease-in-out 1s infinite; transform-origin: bottom center; }
+  @keyframes xmas-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes xmas-shine { 0%,100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+  @keyframes xmas-twinkle { 0%,100% { opacity: 0; transform: scale(.5); } 50% { opacity: .9; transform: scale(1); } }
+  @keyframes xmas-sway { 0%,85%,100% { transform: rotate(0); } 90% { transform: rotate(-2deg); } 95% { transform: rotate(2deg); } }
+  @media (prefers-reduced-motion: reduce) { .xmas-hero,.xmas-gold-shine,.xmas-sparkle,.xmas-star-glow,.xmas-gifts { animation: none; } .xmas-sparkle { opacity: .6; } }
+}
