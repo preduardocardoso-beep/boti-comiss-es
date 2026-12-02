@@ -1,5 +1,6 @@
 import { TrendingUp, Users, RefreshCw, Target, Award, Sparkles, CalendarDays } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
+import { ChristmasBanner } from '@/components/christmas/ChristmasLayer';
 import { getCurrentCycle } from '@/lib/getCurrentCycle';
 import { WorldCupBanner, GoalCelebration, isWorldCupActive } from '@/components/WorldCupAnimation';
 
@@ -134,6 +135,7 @@ export const Dashboard = ({
     <div className="space-y-6">
       {/* Banner Copa (auto-remove após 19/07) */}
       <WorldCupBanner />
+      <ChristmasBanner />
 
       {/* Celebrações de meta */}
       <GoalCelebration tierName={iniciosTierName} storageKey="wc_celebrated_inicios" />

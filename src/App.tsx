@@ -12,6 +12,7 @@ import Ciclos from "./pages/Ciclos";
 import NotFound from "./pages/NotFound";
 import InstallPWA from "./components/InstallPWA";
 import { WorldCupAnimation } from "./components/WorldCupAnimation";
+import { ChristmasLayer } from "./components/christmas/ChristmasLayer";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +35,7 @@ const App = () => (
         </Routes>
         <InstallPWA />
         <WorldCupAnimation />
+        <ChristmasLayer />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
