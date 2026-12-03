@@ -293,3 +293,37 @@
   @keyframes xmas-sway { 0%,85%,100% { transform: rotate(0); } 90% { transform: rotate(-2deg); } 95% { transform: rotate(2deg); } }
   @media (prefers-reduced-motion: reduce) { .xmas-hero,.xmas-gold-shine,.xmas-sparkle,.xmas-star-glow,.xmas-gifts { animation: none; } .xmas-sparkle { opacity: .6; } }
 }
+
+/* ===== Paleta de Natal: só vale com a classe .xmas (temporada) ===== */
+html.xmas {
+  --background: 40 33% 97%;
+  --foreground: 156 58% 12%;
+  --card: 40 40% 99%;
+  --card-foreground: 156 58% 12%;
+  --primary: 156 58% 15%;
+  --primary-foreground: 45 100% 97%;
+  --secondary: 352 40% 95%;
+  --secondary-foreground: 352 68% 30%;
+  --muted: 40 25% 93%;
+  --muted-foreground: 156 15% 35%;
+  --accent: 352 68% 38%;
+  --accent-foreground: 0 0% 100%;
+  --gold: 40 55% 63%;
+  --gold-light: 42 90% 90%;
+  --border: 40 30% 86%;
+  --input: 40 30% 86%;
+  --ring: 40 55% 55%;
+  --card-shadow: 0 6px 24px -8px hsl(156 58% 12% / 0.18), 0 0 0 1px hsl(40 55% 63% / 0.18);
+  --card-shadow-hover: 0 12px 32px -10px hsl(156 58% 12% / 0.25), 0 0 0 1px hsl(40 55% 63% / 0.35);
+}
+html.xmas body {
+  background:
+    radial-gradient(1200px 500px at 100% -10%, hsl(352 68% 38% / 0.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 0%, hsl(156 58% 20% / 0.08), transparent 60%),
+    hsl(var(--background));
+  background-attachment: fixed;
+}
+html.xmas .gradient-primary { background: linear-gradient(135deg, #103C2B 0%, #176B45 100%); box-shadow: inset 0 0 0 1px hsl(40 55% 63% / 0.45); }
+html.xmas .gradient-gold { background: linear-gradient(135deg, #b8913f 0%, #D6B36A 45%, #FFE8B0 60%, #D6B36A 100%); }
+html.xmas .card-premium { border-color: hsl(40 55% 63% / 0.28); }
+html.xmas [role="tablist"] [data-state="active"] { box-shadow: inset 0 -2px 0 #D6B36A; }

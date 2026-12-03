@@ -75,6 +75,11 @@ const Snow = () => {
 
 export const ChristmasLayer = () => {
   const active = useChristmasActive();
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('xmas', active);
+    return () => root.classList.remove('xmas');
+  }, [active]);
   if (!active) return null;
   return (<><Lights /><Snow /></>);
 };
