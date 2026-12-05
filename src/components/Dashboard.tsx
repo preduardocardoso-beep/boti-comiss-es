@@ -38,14 +38,14 @@ const StatCard = ({
     <div className="flex items-start justify-between">
       <div className="space-y-1">
         <p className="text-sm font-medium text-muted-foreground">{label}</p>
-        <p className={`text-2xl font-bold ${highlight ? 'text-gradient-gold' : 'text-foreground'}`}>
+        <p className={`xmas-value text-2xl font-bold ${highlight ? 'text-gradient-gold' : 'text-foreground'}`}>
           {value}
         </p>
         {sublabel && (
           <p className="text-xs text-muted-foreground">{sublabel}</p>
         )}
       </div>
-      <div className={`p-2.5 rounded-xl ${highlight ? 'gradient-gold' : 'bg-primary/10'}`}>
+      <div className={`p-2.5 rounded-xl ${highlight || label.startsWith('Comissão') ? 'xmas-gold-icon ' : ''}${highlight ? 'gradient-gold' : 'bg-primary/10'}`}>
         <Icon className={`h-5 w-5 ${highlight ? 'text-primary-foreground' : iconColor}`} />
       </div>
     </div>

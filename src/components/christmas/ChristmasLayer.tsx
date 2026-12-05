@@ -3,7 +3,7 @@ import giftsImg from '@/assets/christmas-gifts.webp';
 import { useEffect, useRef, useState } from 'react';
 import { isChristmasSeasonActive } from '@/lib/christmasSeason';
 
-const COLORS = ['#A51F32', '#D6B36A', '#176B45', '#FFE8B0'];
+const COLORS = ['#8B1E2D', '#D4AF62', '#075638', '#FAF7F0'];
 
 function useChristmasActive() {
   const [active, setActive] = useState(() => isChristmasSeasonActive());
@@ -81,13 +81,16 @@ export const ChristmasLayer = () => {
     return () => root.classList.remove('xmas');
   }, [active]);
   if (!active) return null;
-  return (<><Lights /><Snow /></>);
+  return <Lights />;
 };
 
 // Pontos de luz sobre a árvore da imagem (em % da cena)
 const TREE_SPARKLES = [
   [72,22],[76,30],[80,38],[70,40],[74,50],[84,52],[68,60],[78,62],[88,66],[73,72],[82,76],[66,76],
 ];
+
+// Neve leve só na área da árvore (lado direito, fora do texto): [x%, atraso, duração]
+const FLAKES = [[64,0,9],[72,3,11],[80,1.5,10],[88,5,12],[94,2.5,9.5],[68,6,11.5],[76,4,10.5],[84,7,12],[91,8,11]];
 
 /** Cena principal: árvore e presentes, com texto à esquerda. */
 export const ChristmasBanner = () => {
@@ -102,6 +105,10 @@ export const ChristmasBanner = () => {
         <span key={i} aria-hidden className="xmas-sparkle" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${(i * 0.53) % 3}s` }} />
       ))}
       <span aria-hidden className="xmas-star-glow" />
+      {FLAKES.map(([x, d, t], i) => (
+        <span key={`f${i}`} aria-hidden className={`xmas-flake ${i > 5 ? 'hidden sm:block' : ''}`}
+          style={{ left: `${x}%`, animationDuration: `${t}s`, animationDelay: `${d}s` }} />
+      ))}
       <div className="relative z-10 flex h-full flex-col justify-center gap-1 px-4 sm:px-8 max-w-[60%]">
         <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] xmas-gold-text">Temporada de Natal</span>
         <p className="text-lg sm:text-3xl font-bold xmas-gold-shine leading-tight">Boas Festas!</p>

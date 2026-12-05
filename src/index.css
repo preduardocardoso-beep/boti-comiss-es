@@ -296,25 +296,27 @@
 
 /* ===== Paleta de Natal: só vale com a classe .xmas (temporada) ===== */
 html.xmas {
-  --background: 40 33% 97%;
-  --foreground: 156 58% 12%;
-  --card: 40 40% 99%;
-  --card-foreground: 156 58% 12%;
-  --primary: 156 58% 15%;
-  --primary-foreground: 45 100% 97%;
-  --secondary: 352 40% 95%;
-  --secondary-foreground: 352 68% 30%;
-  --muted: 40 25% 93%;
-  --muted-foreground: 156 15% 35%;
-  --accent: 352 68% 38%;
+  --background: 43 50% 96%;
+  --foreground: 161 79% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 161 79% 13%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 161 79% 13%;
+  --primary: 157 85% 18%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 43 40% 93%;
+  --secondary-foreground: 161 79% 13%;
+  --muted: 43 30% 93%;
+  --muted-foreground: 161 20% 32%;
+  --accent: 352 64% 33%;
   --accent-foreground: 0 0% 100%;
-  --gold: 40 55% 63%;
-  --gold-light: 42 90% 90%;
-  --border: 40 30% 86%;
-  --input: 40 30% 86%;
-  --ring: 40 55% 55%;
-  --card-shadow: 0 6px 24px -8px hsl(156 58% 12% / 0.18), 0 0 0 1px hsl(40 55% 63% / 0.18);
-  --card-shadow-hover: 0 12px 32px -10px hsl(156 58% 12% / 0.25), 0 0 0 1px hsl(40 55% 63% / 0.35);
+  --gold: 41 57% 61%;
+  --gold-light: 41 70% 92%;
+  --border: 41 35% 87%;
+  --input: 41 35% 87%;
+  --ring: 41 57% 55%;
+  --card-shadow: 0 6px 24px -10px hsl(161 79% 13% / 0.16), 0 0 0 1px hsl(41 57% 61% / 0.16);
+  --card-shadow-hover: 0 12px 32px -12px hsl(161 79% 13% / 0.22), 0 0 0 1px hsl(41 57% 61% / 0.32);
 }
 html.xmas body {
   background:
@@ -323,7 +325,28 @@ html.xmas body {
     hsl(var(--background));
   background-attachment: fixed;
 }
-html.xmas .gradient-primary { background: linear-gradient(135deg, #103C2B 0%, #176B45 100%); box-shadow: inset 0 0 0 1px hsl(40 55% 63% / 0.45); }
+html.xmas .gradient-primary { background: linear-gradient(135deg, #073B2A 0%, #075638 100%); box-shadow: inset 0 0 0 1px hsl(40 55% 63% / 0.45); }
 html.xmas .gradient-gold { background: linear-gradient(135deg, #b8913f 0%, #D6B36A 45%, #FFE8B0 60%, #D6B36A 100%); }
 html.xmas .card-premium { border-color: hsl(40 55% 63% / 0.28); }
 html.xmas [role="tablist"] [data-state="active"] { box-shadow: inset 0 -2px 0 #D6B36A; }
+
+/* ===== Animações de Natal (só com html.xmas) ===== */
+html.xmas .card-premium { animation: xmas-card-in .5s ease-out both; }
+html.xmas .card-premium:nth-child(2) { animation-delay: .05s; }
+html.xmas .card-premium:nth-child(3) { animation-delay: .1s; }
+html.xmas .card-premium:nth-child(4) { animation-delay: .15s; }
+html.xmas .card-premium:nth-child(5) { animation-delay: .2s; }
+html.xmas .card-premium:nth-child(6) { animation-delay: .25s; }
+html.xmas .xmas-value { animation: xmas-value-in .6s ease-out .15s both; }
+html.xmas [role="progressbar"] > div { animation: xmas-bar-in 1.1s cubic-bezier(.2,.8,.2,1) both; transform-origin: left; }
+html.xmas .xmas-gold-icon { animation: xmas-icon-glint 9s ease-in-out 2s infinite; }
+.xmas-flake { position: absolute; top: -6px; width: 4px; height: 4px; border-radius: 50%; background: rgba(250,247,240,.8); pointer-events: none; animation: xmas-flake-fall linear infinite; }
+@keyframes xmas-card-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes xmas-value-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@keyframes xmas-bar-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes xmas-icon-glint { 0%,88%,100% { box-shadow: 0 0 0 0 hsl(41 57% 61% / 0); } 94% { box-shadow: 0 0 14px 2px hsl(41 57% 61% / .55); } }
+@keyframes xmas-flake-fall { from { transform: translateY(0); opacity: 0; } 10% { opacity: .8; } 90% { opacity: .8; } to { transform: translateY(var(--fall, 300px)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html.xmas .card-premium, html.xmas .xmas-value, html.xmas [role="progressbar"] > div, html.xmas .xmas-gold-icon { animation: none !important; }
+  .xmas-flake { display: none; }
+}
